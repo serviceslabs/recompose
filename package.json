@@ -1,5 +1,5 @@
 {
-  "name": "@myapos/recompose",
+  "name": "recompose",
   "version": "0.30.5",
   "private": true,
   "author": "Andrew Clark <acdlite@me.com>",
@@ -14,7 +14,7 @@
   "scripts": {
     "lint": "eslint scripts src",
     "lint:fix": "eslint --fix scripts src",
-    "build:myapos_recompose": "cross-env PACKAGE_NAME=myapos_recompose rollup --config scripts/rollup.config.js",
+    "build:myapos_recompose": "node init && cross-env PACKAGE_NAME=myapos_recompose rollup --config scripts/rollup.config.js",
     "flow:check": "flow check",
     "flow": "flow",
     "test": "jest && flow check && cross-env SNAPSHOT=match npm run build:myapos_recompose",
@@ -33,7 +33,9 @@
       "text-summary",
       "lcov"
     ],
-    "setupFilesAfterEnv": ["<rootDir>/scripts/jest.setup.js"]
+    "setupFilesAfterEnv": [
+      "<rootDir>/scripts/jest.setup.js"
+    ]
   },
   "lint-staged": {
     "*.js": [
